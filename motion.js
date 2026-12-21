@@ -166,7 +166,7 @@ function showDetails(key, trigger, labelOnly = false) {
     const label = document.getElementById(`${key}-facts`).querySelector('.facts').cloneNode(true);
     const photo = document.createElement('img');
     photo.className = 'label-art';
-    photo.src = `media/pack-${key}-back-v3.jpg`;
+    photo.src = `media/pack-${key}-back-names-v4.jpg`;
     photo.alt = `${product.name} 7g pouch back with Product Facts`;
     photo.width = 1024;
     photo.height = 1536;
@@ -198,7 +198,7 @@ function showOpenedStill() {
   if (!currentPack) return;
   packVideo.pause();
   packVideo.hidden = true;
-  packStill.src = `media/pack-${currentPack.id}-opened-v3.jpg`;
+  packStill.src = `media/pack-${currentPack.id}-opened-names-v4.jpg`;
   packStill.alt = `${currentPack.name} 7g pouch opened to show the resource cards inside`;
   packStill.hidden = false;
   pauseButton.hidden = true;
@@ -232,7 +232,7 @@ function openPack(key, trigger) {
   currentPack = product;
   resetPackFace();
   flipButton.hidden = true;
-  backPhoto.src = `media/pack-${key}-back-v3.jpg`;
+  backPhoto.src = `media/pack-${key}-back-names-v4.jpg`;
   backPhoto.alt = `${product.name} 7g Product Facts back`;
   lastPackTrigger = trigger;
   document.getElementById('pack-title').textContent = product.name;
@@ -240,7 +240,7 @@ function openPack(key, trigger) {
   document.getElementById('pack-result').textContent = product.result;
   document.getElementById('pack-template').textContent = product.template;
   appendList(document.getElementById('pack-outline'), product.steps);
-  packVideo.poster = `media/pack-${key}-front-v3.jpg`;
+  packVideo.poster = `media/pack-${key}-front-names-v4.jpg`;
   packStill.hidden = true;
   packVideo.hidden = false;
   replayButton.hidden = motionPreference.matches;
@@ -251,7 +251,7 @@ function openPack(key, trigger) {
     showOpenedStill();
     return;
   }
-  const source = `media/pack-${key}-open-v3.mp4`;
+  const source = `media/pack-${key}-open-names-v4.mp4`;
   if (packVideo.getAttribute('src') !== source) {
     packVideo.src = source;
   } else {
