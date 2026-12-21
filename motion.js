@@ -166,7 +166,7 @@ function showDetails(key, trigger, labelOnly = false) {
     const label = document.getElementById(`${key}-facts`).querySelector('.facts').cloneNode(true);
     const photo = document.createElement('img');
     photo.className = 'label-art';
-    photo.src = `media/pack-${key}-back-goals-v5.jpg`;
+    photo.src = `media/pack-${key}-back-unified-v6.jpg`;
     photo.alt = `${product.name} 7g pouch back with Product Facts`;
     photo.width = 1024;
     photo.height = 1536;
@@ -232,7 +232,7 @@ function openPack(key, trigger) {
   currentPack = product;
   resetPackFace();
   flipButton.hidden = true;
-  backPhoto.src = `media/pack-${key}-back-goals-v5.jpg`;
+  backPhoto.src = `media/pack-${key}-back-unified-v6.jpg`;
   backPhoto.alt = `${product.name} 7g Product Facts back`;
   lastPackTrigger = trigger;
   document.getElementById('pack-title').textContent = product.name;
