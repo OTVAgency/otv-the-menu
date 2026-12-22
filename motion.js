@@ -121,6 +121,7 @@ const openingStatus = document.getElementById('opening-status');
 const pauseButton = document.getElementById('pack-pause');
 const replayButton = document.getElementById('pack-replay');
 const skipButton = document.getElementById('pack-skip');
+const soundButton = document.getElementById('pack-sound');
 const flipButton = document.getElementById('pack-flip');
 const packTurn = document.getElementById('pack-turn');
 const backPhoto = document.getElementById('pack-back-photo');
@@ -198,7 +199,7 @@ function showOpenedStill() {
   if (!currentPack) return;
   packVideo.pause();
   packVideo.hidden = true;
-  packStill.src = `media/pack-${currentPack.id}-opened-names-v4.jpg`;
+  packStill.src = `media/pack-${currentPack.id}-opened-aroma-v7.jpg`;
   packStill.alt = `${currentPack.name} 7g pouch opened to show the resource cards inside`;
   packStill.hidden = false;
   pauseButton.hidden = true;
@@ -251,7 +252,7 @@ function openPack(key, trigger) {
     showOpenedStill();
     return;
   }
-  const source = `media/pack-${key}-open-names-v4.mp4`;
+  const source = `media/pack-${key}-open-aroma-v7.mp4`;
   if (packVideo.getAttribute('src') !== source) {
     packVideo.src = source;
   } else {
@@ -285,6 +286,13 @@ packDialog.addEventListener('close', () => {
 });
 packVideo.addEventListener('ended', () => { pauseButton.hidden = true; revealPackContents(); });
 packVideo.addEventListener('error', () => { if (packDialog.open) showOpenedStill(); });
+// The pack opens from a tap, so its approved tear sound can play with the video.
+// Keep the visitor's sound choice when they replay or open a different pack.
+soundButton.addEventListener('click', () => {
+  packVideo.muted = !packVideo.muted;
+  soundButton.textContent = packVideo.muted ? 'Sound off' : 'Sound on';
+  soundButton.setAttribute('aria-pressed', String(!packVideo.muted));
+});
 pauseButton.addEventListener('click', () => {
   if (packVideo.paused) {
     const request = packVideo.play();
